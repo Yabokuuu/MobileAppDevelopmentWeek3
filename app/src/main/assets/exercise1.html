@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercise 1 - Age Calculator</title>
+    <style>
+        body {
+          font-family: Arial, sans-serif;
+          text-align: center;
+          margin: 40px;
+        }
+        input {
+          padding: 8px;
+          margin: 8px;
+          width: 80%;
+          max-width: 250px;
+        }
+        button {
+          background-color: #4CAF50;
+          color: white;
+          padding: 10px 20px;
+          border: none;
+          border-radius: 6px;
+          cursor: pointer;
+        }
+        button:hover {
+          background-color: #45a049;
+        }
+        p {
+          margin-top: 15px;
+          font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+<h2>Enter Your Details</h2>
+<input type="text" id="nameInput" placeholder="Enter your name"><br>
+<input type="number" id="yearInput" placeholder="Enter your birth year"><br>
+<button onclick="calculateAge()">Submit</button>
+
+<p id="result"></p>
+
+<script>
+    function calculateAge() {
+      const name = document.getElementById('nameInput').value;
+      const year = document.getElementById('yearInput').value;
+      if (!name || !year) {
+        alert("Please enter both fields");
+        return;
+      }
+      // Call Kotlin bridge
+      AndroidBridge.getAge(name, year);
+    }
+
+    // Called from Kotlin
+    function showResult(result) {
+      document.getElementById('result').innerText = result;
+    }
+</script>
+</body>
+</html>
